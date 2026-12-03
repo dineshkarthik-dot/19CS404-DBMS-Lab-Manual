@@ -104,45 +104,109 @@ CREATE TABLE Table_Name (
 ```
 
 **Question 1**
---
--- Paste Question 1 here
+
+create a table named jobs including columns job_id, job_title, min_salary and max_salary, and make sure that, the default value for job_title is blank and min_salary is 8000 and max_salary is NULL will be entered automatically at the time of insertion if no value assigned for the specified columns.
+For example:
+
+Test	Result
+INSERT INTO jobs (job_id, job_title, min_salary, max_salary) VALUES (1, 'Software Engineer', 9000, 15000);
+SELECT * FROM jobs;
+job_id      job_title          min_salary  max_salary
+----------  -----------------  ----------  ----------
+1           Software Engineer  9000        15000
+Answer:(penalty regime: 0 %)
+
 
 ```sql
--- Paste your SQL code below for Question 1
+-- PasCREATE TABLE jobs (
+    job_id INT,
+    job_title VARCHAR(50) DEFAULT '',
+    min_salary INT DEFAULT 8000,
+    max_salary INT DEFAULT NULL
+);te your SQL code below for Question 1
 ```
 
 **Output:**
+<img width="1247" height="412" alt="image" src="https://github.com/user-attachments/assets/fd56a065-1369-40db-91cf-40a5c9cda13b" />
 
 ![Output1](output.png)
 
 **Question 2**
----
--- Paste Question 2 here
+
+Insert all employees from Former_employees into Employee
+
+Table attributes are EmployeeID, Name, Department, Salary
+
+For example:
+
+Test	Result
+select * from Employee;
+EmployeeID  Name        Department  Salary
+----------  ----------  ----------  ----------
+201         John Doe    HR          50000
+202         Jane Smith  Engineerin  75000
+203         Emily Davi  Marketing   60000
+
 
 ```sql
--- Paste your SQL code below for Question 2
+INSERT INTO Employee (EmployeeID, Name, Department, Salary)
+SELECT EmployeeID, Name, Department, Salary
+FROM Former_employees;
 ```
 
 **Output:**
+<img width="1207" height="390" alt="image" src="https://github.com/user-attachments/assets/b2d6f224-2dfc-4207-871c-a7c6bc72731d" />
 
 ![Output2](output.png)
 
 **Question 3**
----
--- Paste Question 3 here
+
+Write a SQL Query for inserting the below values in the table Customers
+
+ID               NAME             AGE  ADDRESS     SALARY      
+---------------  ---------------  ---  ----------  ----------  
+1                Ramesh           32   Ahmedabad   2000
+2                Khilan           25   Delhi       1500
+3                Kaushik          23   Kota        2000
+ 
+
+For example:
+
+Test	Result
+SELECT * FROM Customers;
+ID          NAME        AGE         ADDRESS     SALARY
+----------  ----------  ----------  ----------  ----------
+1           Ramesh      32          Ahmedabad   2000
+2           Khilan      25          Delhi       1500
+3           Kaushik     23          Kota        2000
 
 ```sql
--- Paste your SQL code below for Question 3
+INSERT INTO Customers (ID, NAME, AGE, ADDRESS, SALARY)
+VALUES
+(1, 'Ramesh', 32, 'Ahmedabad', 2000),
+(2, 'Khilan', 25, 'Delhi', 1500),
+(3, 'Kaushik', 23, 'Kota', 2000);
 ```
 
 **Output:**
 
 ![Output3](output.png)
+<img width="1232" height="375" alt="image" src="https://github.com/user-attachments/assets/cd4eee1e-4306-4d40-9755-ee9be91a320a" />
 
 **Question 4**
----
--- Paste Question 4 here
 
+Write a SQL Query to add an attribute designation in the employee table with the data type VARCHAR(50).
+
+For example:
+
+Test	Result
+pragma table_info('employee');
+cid         name        type        notnull     dflt_value  pk
+----------  ----------  ----------  ----------  ----------  ----------
+0           id          integer     0                       0
+1           salary      number      0                       0
+2           designatio  varchar(50  0                       0
+Answer:(penalty regime: 0 %)
 ```sql
 -- Paste your SQL code below for Question 4
 ```
