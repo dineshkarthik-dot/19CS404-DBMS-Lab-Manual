@@ -1,94 +1,157 @@
-# Experiment 7: PL/SQL – Variables, Control Structures and Loops
+## PROGRAMS AND EXPECTED OUTPUT
 
-## AIM
-To write and execute simple PL/SQL programs using variables, loops, and conditional statements.
+### 1. Greatest of Two Numbers
 
-
-## THEORY
-
-PL/SQL, which stands for Procedural Language extensions to the Structured Query Language (SQL). It is a combination of SQL along with the procedural features of programming languages.
-
-**Syntax:**
 ```sql
-DECLARE 
-   <declarations section> 
-BEGIN 
-   <executable command(s)>
-EXCEPTION 
-   <exception handling> 
+SET SERVEROUTPUT ON
+
+DECLARE
+    a NUMBER := 45;
+    b NUMBER := 80;
+BEGIN
+    IF a > b THEN
+        DBMS_OUTPUT.PUT_LINE('Greater number is: ' || a);
+    ELSIF b > a THEN
+        DBMS_OUTPUT.PUT_LINE('Greater number is: ' || b);
+    ELSE
+        DBMS_OUTPUT.PUT_LINE('Both numbers are equal: ' || a);
+    END IF;
 END;
+/
 ```
 
-### Basic Components of PL/SQL Block:
-- DECLARE: Section to declare variables and constants.
-- BEGIN: The execution section that contains PL/SQL statements.
-- EXCEPTION: Handles errors or exceptions that occur in the program.
-- END: Marks the end of the PL/SQL block.
+**Expected output**
 
-# PL/SQL Programs – Steps and Expected Output
-
-## 1. Write a PL/SQL program to find the Greatest of Two Numbers
-
-### Steps:
-- Declare two numeric variables and initialize them.
-- Use an `IF` statement to compare the values.
-- Display the greater number using `DBMS_OUTPUT.PUT_LINE`.
-
-**Expected Output:**  
+```text
 Greater number is: 80
+```
+<img width="328" height="185" alt="image" src="https://github.com/user-attachments/assets/27c1acb3-4a62-409e-9594-7302085ae00b" />
 
----
+### 2. Sum of the First N Natural Numbers
 
-## 2. Write a PL/SQL program to Calculate Sum of First N Natural Numbers
+```sql
+SET SERVEROUTPUT ON
 
-### Steps:
-- Declare a variable `n` and assign a value (e.g., 10).
-- Initialize a `sum` variable to 0.
-- Use a `WHILE` loop to iterate from 1 to `n`, adding each number to the sum.
-- Display the result using `DBMS_OUTPUT.PUT_LINE`.
+DECLARE
+    n PLS_INTEGER := 10;
+    i PLS_INTEGER := 1;
+    total NUMBER := 0;
+BEGIN
+    WHILE i <= n LOOP
+        total := total + i;
+        i := i + 1;
+    END LOOP;
 
-**Expected Output:**  
+    DBMS_OUTPUT.PUT_LINE(
+        'Sum of first ' || n || ' natural numbers is: ' || total
+    );
+END;
+/
+```
+
+**Expected output**
+
+```text
 Sum of first 10 natural numbers is: 55
+```
+<img width="228" height="177" alt="image" src="https://github.com/user-attachments/assets/1ddd9957-1a26-4dfb-972a-3e2fa4e95a3f" />
 
----
+### 3. Fibonacci Series
 
-## 3. Write a PL/SQL program to generate Fibonacci series
+```sql
+SET SERVEROUTPUT ON
 
-### Steps:
-- Declare the variable `n` to indicate how many terms to generate.
-- Initialize the first two Fibonacci numbers (0 and 1).
-- Use a loop to generate the next terms using the formula `c = a + b`.
-- Print each term in the series.
+DECLARE
+    n PLS_INTEGER := 7;
+    current_term NUMBER := 0;
+    next_term NUMBER := 1;
+    following_term NUMBER;
+    sequence_text VARCHAR2(32767);
+BEGIN
+    FOR i IN 1 .. n LOOP
+        IF i > 1 THEN
+            sequence_text := sequence_text || ', ';
+        END IF;
 
-**Expected Output:**  
-n = 7  
+        sequence_text := sequence_text || current_term;
+        following_term := current_term + next_term;
+        current_term := next_term;
+        next_term := following_term;
+    END LOOP;
+
+    DBMS_OUTPUT.PUT_LINE('n = ' || n);
+    DBMS_OUTPUT.PUT_LINE('Fibonacci sequence: ' || sequence_text);
+END;
+/
+```
+
+**Expected output**
+
+```text
+n = 7
 Fibonacci sequence: 0, 1, 1, 2, 3, 5, 8
+```
+<img width="323" height="161" alt="image" src="https://github.com/user-attachments/assets/ad81f50a-150f-48fa-bbec-692da304d599" />
 
----
+### 4. Reverse a Number
 
-## 4. Write a PL/SQL Program to display the number in Reverse Order
+```sql
+SET SERVEROUTPUT ON
 
-### Steps:
-- Declare a variable `n` and assign a value (e.g., 1535).
-- Use a loop to extract each digit using modulo and reverse the number.
-- Display the reversed number.
+DECLARE
+    n NUMBER := 1535;
+    remaining NUMBER := ABS(n);
+    reversed NUMBER := 0;
+BEGIN
+    WHILE remaining > 0 LOOP
+        reversed := reversed * 10 + MOD(remaining, 10);
+        remaining := TRUNC(remaining / 10);
+    END LOOP;
 
-**Expected Output:**  
-n = 1535  
+    DBMS_OUTPUT.PUT_LINE('n = ' || n);
+    DBMS_OUTPUT.PUT_LINE('Reversed number is ' || (SIGN(n) * reversed));
+END;
+/
+```
+
+**Expected output**
+
+```text
+n = 1535
 Reversed number is 5351
+```
+<img width="342" height="126" alt="image" src="https://github.com/user-attachments/assets/98cda960-3f25-4cf0-8fcc-ff9d5dea5b9a" />
 
----
+### 5. Largest of Three Numbers
 
-## 5. Write a PL/SQL program to find the largest of three numbers
+```sql
+SET SERVEROUTPUT ON
 
-### Steps:
-- Declare three numeric variables `a`, `b`, and `c`.
-- Use nested `IF-ELSIF-ELSE` conditions to find the largest among the three.
-- Display the largest number.
+DECLARE
+    a NUMBER := 10;
+    b NUMBER := 9;
+    c NUMBER := 15;
+    largest NUMBER;
+BEGIN
+    IF a >= b AND a >= c THEN
+        largest := a;
+    ELSIF b >= c THEN
+        largest := b;
+    ELSE
+        largest := c;
+    END IF;
 
-**Expected Output:**  
-a = 10, b = 9, c = 15  
-Largest of three number is 15
+    DBMS_OUTPUT.PUT_LINE('a = ' || a || ', b = ' || b || ', c = ' || c);
+    DBMS_OUTPUT.PUT_LINE('Largest of three numbers is ' || largest);
+END;
+/
+```
 
-## RESULT
-Thus, the PL/SQL programs using variables, conditionals, and loops were executed successfully.
+**Expected output**
+
+```text
+a = 10, b = 9, c = 15
+Largest of three numbers is 15
+```
+<img width="332" height="115" alt="image" src="https://github.com/user-attachments/assets/32296d17-0e3d-49da-9a5c-5d86a5349a40" />
+
